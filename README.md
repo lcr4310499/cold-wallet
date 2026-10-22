@@ -2,12 +2,14 @@
 
 在线地址：https://lcr4310499.github.io/cold-wallet/cold-wallet.html
 
-`cold-wallet.html` 的 SHA-256：
+v1.1.0 `cold-wallet.html` 的 SHA-256：
 
 ```
-0d8e5b9607854ddf6f845c4daf215937f7ce238af031a55b2b532e125e7d21d3
+a7398392948d6b85aa6d43ae7c93b0a2dd2ff40fcb486b8c9b8688a1158a9ef6
 ```
 
 iPhone 安装：Safari 打开上面的网址 → 分享 → 添加到主屏幕 → **联网时从主屏幕图标打开一次**，等顶部显示「✅ 已离线缓存」并核对 SHA-256 → 开启飞行模式后再生成助记词。
 
 本仓库只包含构建产物，不含也绝不应包含任何助记词或私钥。
+
+从旧版本升级：离线缓存永不自动更新，请先在主屏幕删除旧图标，再按上面步骤重新添加。
