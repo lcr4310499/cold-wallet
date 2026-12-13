@@ -1,6 +1,6 @@
-// 离线缓存：安装时缓存全部文件，之后只从缓存读取、永不向网络更新页面，
-// 这样即使托管网站日后被篡改，已安装的设备也不会受影响。
-const VERSION = "1.2.0";
+// 离线缓存：安装时缓存全部静态文件，之后页面所有请求只从本地缓存读取、绝不转发到网络。
+// 注意：为防止浏览器在联网状态下检查 sw.js 更新，首次缓存并核对 SHA-256 后应让设备保持永久离线。
+const VERSION = "1.3.0";
 const CACHE = "cold-wallet-" + VERSION;
 const PAGE = "cold-wallet.html";
 const ASSETS = [PAGE, "manifest.webmanifest", "icon-180.png", "icon-512.png"];
@@ -29,8 +29,11 @@ self.addEventListener("fetch", (event) => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(event.request, { ignoreSearch: true });
     if (hit) return hit;
-    if (event.request.mode === "navigate") return cache.match(url(PAGE));
-    return fetch(event.request);
+    if (event.request.mode === "navigate") {
+      const page = await cache.match(url(PAGE));
+      if (page) return page;
+    }
+    return new Response("", { status: 404, statusText: "Offline Cache Only" });
   })());
 });
 
