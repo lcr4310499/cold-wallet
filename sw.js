@@ -1,6 +1,6 @@
 // 离线缓存：安装时缓存全部文件，之后只从缓存读取、永不向网络更新页面，
 // 这样即使托管网站日后被篡改，已安装的设备也不会受影响。
-const VERSION = "1.1.1";
+const VERSION = "1.2.0";
 const CACHE = "cold-wallet-" + VERSION;
 const PAGE = "cold-wallet.html";
 const ASSETS = [PAGE, "manifest.webmanifest", "icon-180.png", "icon-512.png"];
